@@ -96,7 +96,7 @@ nodo di partenza al nodo finale. Se non esiste alcun cammino valido che rispetti
 una lista vuota.
 
 ### Tecniche possibili per la ricerca del cammino minimo
-- Usare il supporto di **Metodi NetworkX**: [Documentazione](https://networkx.org/documentation/stable/reference/algorithms/shortest_paths)
+- Usare il supporto di **Metodi NetworkX**: [Documentazione](https://networkx.org/documentation/networkx-3.5/reference/algorithms/shortest_paths.html)
 - **Algoritmo Ricorsivo**
 
 ❗❗❗ **ATTENZIONE**: testare entrambe le tecniche. 
