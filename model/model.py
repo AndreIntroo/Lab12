@@ -91,7 +91,7 @@ class Model:
 
             percorsi = nx.shortest_path(G_filtrato_peso, weight = "weight")
 
-            for sorgente, arrivi in percorsi.items():
+            for sorgente, arrivi in percorsi:
                 for destinazione, path in arrivi.items():
                     if len(path) > 2:
                         costo = nx.path_weight(G_filtrato_peso, path, weight = "weight")
@@ -99,12 +99,14 @@ class Model:
                             miglior_costo = costo
                             miglior_percorso = path
             return miglior_percorso
+        return None
+
     def ricerca_cammino_minimo_ricorsione(self, soglia:float):
         self._miglior_percorso = []
         self._miglior_costo = float("inf")
 
         for nodo_partenza in self.G.nodes():
-            self._ricorsione(parziale = [nodo_partenza], costo =0.0, soglia = soglia)
+            self._ricorsione(parziale = [nodo_partenza], costo_corrente=0.0, soglia = soglia)
 
         return self._miglior_percorso
 
@@ -127,7 +129,10 @@ class Model:
             parziale.pop()
 
 
-
+    def cammino_minimo(self, soglia):
+        a = self.ricerca_cammino_minimo_documentazione_nx(soglia)
+        b = self.ricerca_cammino_minimo_ricorsione(soglia)
+        return a
 
 
 

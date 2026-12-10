@@ -77,8 +77,16 @@ class Controller:
         if soglia < min_p or soglia > max_p:
             self._view.show_alert(f"Soglia fuori range ({min_p:.2f}-{max_p:.2f})")
             return
-        cammino_nx = self._model.ricerca_cammino_minimo_documentazione_nx(soglia)
-        cammino_ricorsione = self._model.ricerca_cammino_minimo_ricorsione(soglia)
+
+        cammino_minimo = self._model.cammino_minimo(soglia)
+        self._view.lista_visualizzazione_3.controls.clear()
+        self._view.lista_visualizzazione_3.controls.append(ft.Text("cammino minimo:"))
+        for element in range(len(cammino_minimo)-1):
+            id1 = cammino_minimo[element]
+            id2 = cammino_minimo[element+1]
+            peso = self._model.G[id1][id2]["weight"]
+            self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{id1}--> {id2}[peso: {peso:.2f}]"))
+
 
 
 
