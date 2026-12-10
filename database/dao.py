@@ -8,6 +8,9 @@ class DAO:
     # TODO
     @staticmethod
     def get_magazzini():
+        """
+        funzione che restituisce una lista contentente tutti i magazzini
+        """
         cnx = DBConnect.get_connection()
         magazzini = []
         if cnx is None:
@@ -23,6 +26,8 @@ class DAO:
         return magazzini
     @staticmethod
     def get_rotte_prima_di_anno(anno):
+        """funzione che restituisce tutte le rotte filtrate per l'anno selezionato dall utente
+        """
         cnx = DBConnect.get_connection()
         if cnx is None:
             return None
