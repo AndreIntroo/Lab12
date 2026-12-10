@@ -84,22 +84,22 @@ class Model:
         for id1, id2, data in self.G.edges(data=True):
             if data["weight"]> soglia:
                 G_filtrato_peso.add_edge(id1, id2, weight=data["weight"])
-            if G_filtrato_peso.number_of_edges()< 2:
-                return None
-            miglior_percorso = []
-            miglior_costo = float("inf")
+        if G_filtrato_peso.number_of_edges()< 2:
+            return None
+        miglior_percorso = []
+        miglior_costo = float("inf")
 
-            percorsi = nx.shortest_path(G_filtrato_peso, weight = "weight")
+        percorsi = nx.shortest_path(G_filtrato_peso, weight = "weight")
 
-            for sorgente, arrivi in percorsi:
-                for destinazione, path in arrivi.items():
-                    if len(path) > 2:
-                        costo = nx.path_weight(G_filtrato_peso, path, weight = "weight")
-                        if costo< miglior_costo:
-                            miglior_costo = costo
-                            miglior_percorso = path
-            return miglior_percorso
-        return None
+        for sorgente, arrivi in percorsi:
+            for destinazione, path in arrivi.items():
+                if len(path) > 2:
+                    costo = nx.path_weight(G_filtrato_peso, path, weight = "weight")
+                    if costo< miglior_costo:
+                        miglior_costo = costo
+                        miglior_percorso = path
+        return miglior_percorso
+
 
     def ricerca_cammino_minimo_ricorsione(self, soglia:float):
         self._miglior_percorso = []
